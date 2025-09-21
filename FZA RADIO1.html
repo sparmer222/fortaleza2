@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORTALEZA RADIO ROCK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="header">
+        <div class="admin-panel" id="adminPanel">
+            <button class="admin-button" id="adminSettingsBtn">
+                <i class="fas fa-cog"></i> Configuración
+            </button>
+        </div>
+        
+        <h1>FORTALEZA RADIO ROCK</h1>
+        <p>La mejor música rock para tus oídos</p>
+        
+        <div class="user-info">
+            <span class="user-name" id="userName">Invitado</span>
+            <span class="user-role" id="userRole">Invitado</span>
+            <button class="change-name-button" id="changeNameBtn">Cambiar nombre</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="playlist-container">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Buscar canciones en YouTube, SoundCloud..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            
+            <button class="share-button" id="shareButton">
+                <i class="fas fa-share-alt"></i>
+                Compartir Radio
+            </button>
+            
+            <h2 style="margin: 20px 0 10px;">Lista de Reproducción</h2>
+            <ul class="playlist" id="playlist"></ul>
+        </div>
+    </div>
+
+    <div class="player-container">
+        <div class="player-content">
+            <div class="player-album-thumbnail" id="playerAlbumThumbnail">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="player-info">
+                <div class="player-title" id="playerTitle">Selecciona una canción</div>
+                <div class="player-artist" id="playerArtist">Artista desconocido</div>
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="player-button" id="prevButton" title="Anterior">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="player-button" id="playButton" title="Reproducir">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="player-button" id="pauseButton" title="Pausar" style="display: none;">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <button class="player-button" id="stopButton" title="Detener">
+                    <i class="fas fa-stop"></i>
+                </button>
+                <button class="player-button" id="nextButton" title="Siguiente">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button class="player-button" id="shuffleButton" title="Reproducción aleatoria">
+                    <i class="fas fa-random"></i>
+                </button>
+                <button class="player-button" id="repeatButton" title="Repetir lista">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+            </div>
+        </div>
+    </div>
+
+    <button class="chat-toggle" id="chatToggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-container">
+        <input type="text" class="chat-input" placeholder="Escribe un mensaje..." id="chatInput">
+        <button class="chat-send" id="chatSend">Enviar</button>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <!-- Modal de inicio de sesión -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLoginModal">×</span>
+            <h2>Bienvenido a FORTALEZA RADIO ROCK</h2>
+            <p>Eres el primer usuario en ingresar. ¿Deseas ser el administrador de esta radio?</p>
+            <div class="form-group">
+                <button id="becomeAdminBtn">Sí, quiero ser administrador</button>
+            </div>
+            <div class="form-group">
+                <button id="continueAsGuestBtn">Continuar como invitado</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de configuración de administrador -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeAdminModal">×</span>
+            <h2>Configuración de Administrador</h2>
+            
+            <div class="form-group">
+                <label>Cambiar fondo de pantalla</label>
+                <div class="background-options">
+                    <div class="background-option" id="uploadBackgroundBtn">
+                        <i class="fas fa-upload"></i><br>Subir imagen
+                    </div>
+                    <div class="background-option" id="urlBackgroundBtn">
+                        <i class="fas fa-link"></i><br>Desde URL
+                    </div>
+                    <div class="background-option" id="defaultBackgroundBtn">
+                        <i class="fas fa-image"></i><br>Por defecto
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>URL de la imagen de fondo</label>
+                <input type="text" id="backgroundUrlInput" placeholder="https://ejemplo.com/imagen.jpg">
+                <button id="applyBackgroundBtn">Aplicar fondo</button>
+            </div>
+            
+            <input type="file" id="backgroundFileInput" style="display: none;" accept="image/*">
+        </div>
+    </div>
+
+    <!-- Modal para cambiar nombre -->
+    <div id="changeNameModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeChangeNameModal">×</span>
+            <h2>Cambiar nombre de usuario</h2>
+            <div class="form-group">
+                <label>Nuevo nombre</label>
+                <input type="text" id="newNameInput" placeholder="Ingresa tu nuevo nombre">
+            </div>
+            <div class="form-group">
+                <button id="saveNameBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
